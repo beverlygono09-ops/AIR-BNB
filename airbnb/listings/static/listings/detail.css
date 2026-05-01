@@ -1,0 +1,212 @@
+* {
+    
+margin: 0; padding: 0; box-sizing: border-box; }
+
+body { font-family: Arial, Helvetica, sans-serif; }
+
+
+.navbar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px 80px;
+    border-bottom: 1px solid #ebebeb;
+    position: sticky;
+    top: 0;
+    background: white;
+    z-index: 100;
+}
+
+
+.navbar-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 24px;
+    border: 1px solid #ddd;
+    border-radius: 40px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+.navbar-search:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    transform: translateY(-1px);
+}
+.navbar-search span { font-size: 14px; color: #222; }
+.navbar-search-divider { width: 1px; height: 24px; background: #ddd; }
+.navbar-search-icon { background: #ff5a5f; color: white; padding: 8px; border-radius: 50%; font-size: 12px; }
+
+
+.container { padding: 20px 80px; max-width: 1200px; margin: 0 auto; }
+
+
+.listing-header { margin-bottom: 24px; }
+.listing-title { font-size: 26px; font-weight: 700; margin-bottom: 8px; }
+.listing-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+}
+.rating { font-weight: 600; text-decoration: underline; cursor: pointer; }
+
+
+.image-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 200px);
+    gap: 8px;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 24px;
+}
+
+
+.image-grid .main-image {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+.image-grid img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+.image-grid img:hover { opacity: 0.9; }
+
+
+.listing-content {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.listing-description {
+    flex: 2;
+}
+.listing-description h2 {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+.listing-description p {
+    font-size: 16px;
+    color: #717171;
+    margin-bottom: 24px;
+}
+.listing-features {
+    display: flex;
+    gap: 40px;
+    padding: 24px 0;
+    border-bottom: 1px solid #ebebeb;
+}
+.feature-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 16px;
+}
+.feature-icon { font-size: 24px; }
+
+
+.price-sidebar {
+    flex: 1;
+    position: sticky;
+    top: 100px;
+}
+.price-card {
+    border: 1px solid #ebebeb;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+.price-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 20px;
+}
+.price-amount {
+    font-size: 22px;
+    font-weight: 700;
+}
+.price-amount span { font-weight: 400; font-size: 16px; color: #717171; }
+.price-rating {
+    font-size: 14px;
+    color: #222;
+}
+
+
+.reserve-btn {
+    width: 100%;
+    background: #ff5a5f;
+    color: white;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.reserve-btn:hover {
+    background: #e54b4f;
+}
+.reserve-note {
+    text-align: center;
+    font-size: 13px;
+    color: #717171;
+    margin-top: 12px;
+}
+
+
+.back-link {
+    display: inline-block;
+    margin-top: 30px;
+    color: #222;
+    text-decoration: none;
+    font-size: 14px;
+}
+.back-link:hover { text-decoration: underline; }
+
+
+.footer {
+    background: #f7f7f7;
+    padding: 40px 80px;
+    margin-top: 60px;
+    border-top: 1px solid #ebebeb;
+}
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+.footer-section h3 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: #222;
+}
+.footer-section a {
+    display: block;
+    font-size: 14px;
+    color: #717171;
+    text-decoration: none;
+    margin-bottom: 8px;
+}
+.footer-section a:hover { text-decoration: underline; }
+.footer-bottom {
+    max-width: 1200px;
+    margin: 30px auto 0;
+    padding-top: 20px;
+    border-top: 1px solid #ddd;
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    color: #717171;
+}

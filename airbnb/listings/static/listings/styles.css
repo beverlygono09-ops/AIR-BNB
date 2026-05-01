@@ -1,0 +1,210 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Arial',Helvetica, BlinkMacSystemFont, Roboto, sans-serif; }
+
+
+.navbar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px 40px;
+    border-bottom: 1px solid #ebebeb;
+    position: sticky;
+    top: 0;
+    background: white;
+    z-index: 100;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.navbar-logo {
+    font-size: 24px;
+    font-weight: 800;
+    color: #ff5a5f;
+    text-decoration: none;
+    font-family: 'Arial', sans-serif;
+}
+
+
+.navbar-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 24px;
+    border: 1px solid #ddd;
+    border-radius: 40px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+.navbar-search:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    transform: translateY(-1px);
+}
+.navbar-search span { font-size: 14px; color: #222; }
+.navbar-search-divider {
+    width: 1px;
+    height: 24px;
+    background: #ddd;
+}
+.navbar-search-icon {
+    background: #ff5a5f;
+    color: white;
+    padding: 8px;
+    border-radius: 50%;
+    font-size: 12px;
+}
+
+
+.container { 
+    padding: 20px 40px; 
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+
+.section { margin-bottom: 40px; }
+.section-title {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+
+.carousel {
+    display: flex;
+    overflow-x: auto;
+    gap: 24px;
+    padding-bottom: 10px;
+    scroll-behavior: smooth;
+}
+.carousel::-webkit-scrollbar { display: none; }
+
+
+.listing-card {
+    min-width: 270px;
+    cursor: pointer;
+    text-decoration: none;
+    display: block;
+}
+.listing-card:hover .listing-title {
+    text-decoration: underline;
+}
+
+
+.image-container {
+    position: relative;
+    width: 270px;
+    height: 180px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #f0f0f0;
+}
+.image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+.listing-card:hover .image-container img {
+    transform: scale(1.05);
+}
+
+
+.category-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #222;
+    z-index: 10;
+}
+
+
+.heart-icon {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    color: black;
+    font-size: 24px;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+.image-container:hover .heart-icon { opacity: 1; }
+
+
+.listing-info { margin-top: 10px; }
+.listing-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.listing-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #222;
+}
+.listing-rating {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 14px;
+}
+.star-icon { color: #222; }
+
+.listing-location {
+    font-size: 14px;
+    color: #717171;
+    margin-top: 2px;
+}
+
+.listing-price {
+    font-size: 15px;
+    color: #222;
+    margin-top: 6px;
+}
+.price-bold { font-weight: 600; }
+
+
+.footer {
+    background: #f7f7f7;
+    padding: 40px 80px;
+    margin-top: 40px;
+    border-top: 1px solid #ebebeb;
+}
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+.footer-section h3 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: #222;
+}
+.footer-section a {
+    display: block;
+    font-size: 14px;
+    color: #717171;
+    text-decoration: none;
+    margin-bottom: 8px;
+}
+.footer-section a:hover { text-decoration: underline; }
+.footer-bottom {
+    max-width: 1200px;
+    margin: 30px auto 0;
+    padding-top: 20px;
+    border-top: 1px solid #ddd;
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    color: #717171;
+}

@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Air BnB - {{ listing.title }}</title>
+    {% load static %}
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, Helvetica, sans-serif; }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 80px;
+            border-bottom: 1px solid #ebebeb;
+            position: sticky;
+            top: 0;
+            background: white;
+            z-index: 100;
+        }
+        
+        .navbar-logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: #ff5a5f;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+        }
+        
+        .navbar-search {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 24px;
+            border: 1px solid #ddd;
+            border-radius: 40px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .navbar-search:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+            transform: translateY(-1px);
+        }
+        .navbar-search span { font-size: 14px; color: #222; }
+        .navbar-search-divider { width: 1px; height: 24px; background: #ddd; }
+        .navbar-search-icon { background: #ff5a5f; color: white; padding: 8px; border-radius: 50%; font-size: 12px; }
+        
+        .container { padding: 20px 80px; max-width: 1200px; margin: 0 auto; }
+        
+        .listing-header { margin-bottom: 24px; }
+        .listing-title { font-size: 26px; font-weight: 700; margin-bottom: 8px; }
+        .listing-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+        .rating { font-weight: 600; text-decoration: underline; cursor: pointer; }
+        
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(2, 200px);
+            gap: 8px;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+        
+        .image-grid .main-image {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+        
+        .image-grid img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        .image-grid img:hover { opacity: 0.9; }
+        
+        .listing-content {
+            display: flex;
+            justify-content: space-between;
+            gap: 40px;
+        }
+        
+        .listing-description {
+            flex: 2;
+        }
+        .listing-description h2 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .listing-description p {
+            font-size: 16px;
+            color: #717171;
+            margin-bottom: 24px;
+        }
+        .listing-features {
+            display: flex;
+            gap: 40px;
+            padding: 24px 0;
+            border-bottom: 1px solid #ebebeb;
+        }
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 16px;
+        }
+        .feature-icon { font-size: 24px; }
+        
+        .price-sidebar {
+            flex: 1;
+            position: sticky;
+            top: 100px;
+        }
+        .price-card {
+            border: 1px solid #ebebeb;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .price-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 20px;
+        }
+        .price-amount {
+            font-size: 22px;
+            font-weight: 700;
+        }
+        .price-amount span { font-weight: 400; font-size: 16px; color: #717171; }
+        .price-rating {
+            font-size: 14px;
+            color: #222;
+        }
+        
+        .reserve-btn {
+            width: 100%;
+            background: #ff5a5f;
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .reserve-btn:hover {
+            background: #e54b4f;
+        }
+        .reserve-note {
+            text-align: center;
+            font-size: 13px;
+            color: #717171;
+            margin-top: 12px;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-top: 30px;
+            color: #222;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .back-link:hover { text-decoration: underline; }
+        
+        /* Carousel Styles */
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto 24px;
+            overflow: hidden;
+            border-radius: 12px;
+        }
+        
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+        
+        .carousel-slide {
+            min-width: 100%;
+        }
+        
+        .carousel-slide img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+        }
+        
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 10;
+            transition: background 0.3s;
+        }
+        
+        .carousel-btn:hover {
+            background: white;
+        }
+        
+        .carousel-prev { left: 20px; }
+        .carousel-next { right: 20px; }
+        
+        .carousel-dots {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+        }
+        
+        .carousel-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            border: none;
+        }
+        
+        .carousel-dot.active {
+            background: white;
+        }
+        
+        .footer {
+            background: #f7f7f7;
+            padding: 40px 80px;
+            margin-top: 60px;
+            border-top: 1px solid #ebebeb;
+        }
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+        .footer-section h3 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #222;
+        }
+        .footer-section a {
+            display: block;
+            font-size: 14px;
+            color: #717171;
+            text-decoration: none;
+            margin-bottom: 8px;
+        }
+        .footer-section a:hover { text-decoration: underline; }
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 30px auto 0;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            color: #717171;
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="navbar">
+        <a href="/" class="navbar-logo">Air BnB</a>
+        <div class="navbar-search">
+            <span>Anywhere</span>
+            <span class="navbar-search-divider"></span>
+            <span>Any week</span>
+            <span class="navbar-search-divider"></span>
+            <span>Add guests</span>
+            <div class="navbar-search-icon">🔍</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="listing-header">
+            <h1 class="listing-title">{{ listing.title }}</h1>
+            <div class="listing-meta">
+                <span class="rating">★ 4.5</span>
+                <span>·</span>
+                <span class="rating">{{ listing.address }}</span>
+            </div>
+        </div>
+
+        
+        <div class="image-grid">
+            {% if listing.image1 %}
+            <div class="main-image">
+                <img src="{{ listing.image1 }}" alt="Image 1">
+            </div>
+            {% endif %}
+            {% if listing.image2 %}
+            <div class="grid-item">
+                <img src="{{ listing.image2 }}" alt="Image 2">
+            </div>
+            {% endif %}
+            {% if listing.image3 %}
+            <div class="grid-item">
+                <img src="{{ listing.image3 }}" alt="Image 3">
+            </div>
+            {% endif %}
+            {% if listing.image4 %}
+            <div class="grid-item">
+                <img src="{{ listing.image4 }}" alt="Image 4">
+            </div>
+            {% endif %}
+            {% if listing.image5 %}
+            <div class="grid-item">
+                <img src="{{ listing.image5 }}" alt="Image 5">
+            </div>
+            {% endif %}
+        </div>
+
+        
+        <div class="listing-content">
+            
+            <div class="listing-description">
+                <h2>Entire {{ listing.title }}</h2>
+                <p>3 guests · 2 bedroom · 1 bed · 1 bath</p>
+                
+                <div class="listing-features">
+                    <div class="feature-item">
+                        <span>Whole home</span>
+                    </div>
+                    <div class="feature-item">
+                        <span>Easy entry</span>
+                    </div>
+                    <div class="feature-item">
+                        <span>Smart home</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="price-sidebar">
+                <div class="price-card">
+                    <div class="price-header">
+                        <div class="price-amount">${{ listing.price }} <span>/ night</span></div>
+                        <div class="price-rating">★ 4.5 · 128 reviews</div>
+                    </div>
+                    
+                    <button class="reserve-btn">Reserve</button>
+                    <p class="reserve-note">You will be charged yet</p>
+                </div>
+            </div>
+        </div>
+
+        <a href="{% url 'home' %}" class="back-link">← Back to all listings</a>
+    </div>
+    <div class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Support</h3>
+                <a href="#">Help Center</a>
+                <a href="#">AirCover</a>
+                <a href="#">Anti-discrimination</a>
+                <a href="#">Disability support</a>
+            </div>
+            <div class="footer-section">
+                <h3>Hosting</h3>
+                <a href="#">Host your home</a>
+                <a href="#">AirCover for Hosts</a>
+                <a href="#">Hosting resources</a>
+                <a href="#">Community forum</a>
+            </div>
+            <div class="footer-section">
+                <h3>Airbnb</h3>
+                <a href="#">Newsroom</a>
+                <a href="#">New features</a>
+                <a href="#">Careers</a>
+                <a href="#">Investors</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div>© 2026 Airbnb, Inc. · Terms · Sitemap · Privacy · Your Privacy Choices</div>
+            <div>Made by beverly ♥</div>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const track = document.getElementById('carouselTrack');
+        const slides = document.querySelectorAll('.carousel-slide');
+        const dotsContainer = document.getElementById('carouselDots');
+        
+        
+        slides.forEach((_, index) => {
+            const dot = document.createElement('button');
+            dot.className = 'carousel-dot' + (index === 0 ? ' active' : '');
+            dot.onclick = () => goToSlide(index);
+            dotsContainer.appendChild(dot);
+        });
+        
+        function updateCarousel() {
+            track.style.transform = 'translateX(' + (-currentSlide * 100) + '%)';
+            document.querySelectorAll('.carousel-dot').forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+        
+        function moveSlide(direction) {
+            currentSlide += direction;
+            if (currentSlide < 0) currentSlide = slides.length - 1;
+            if (currentSlide >= slides.length) currentSlide = 0;
+            updateCarousel();
+        }
+        
+        function goToSlide(index) {
+            currentSlide = index;
+            updateCarousel();
+        }
+        
+        
+        setInterval(() => moveSlide(1), 5000);
+    </script>
+</body>
+</html>
+        
